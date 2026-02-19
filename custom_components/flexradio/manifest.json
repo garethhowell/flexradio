@@ -8,5 +8,6 @@
   "documentation": "https://github.com/garethhowell/flexradio",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/garethhowell/flexradio/issues",
+  "topics": "ham_radio"
   "version": "0.0.1"
 }
