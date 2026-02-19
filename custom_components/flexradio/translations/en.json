@@ -6,7 +6,10 @@
                 "data": {
                     "username": "Username",
                     "password": "Password"
-                }
+                },
+                "radio": {
+                    "radio_address": "The IP address of the radio to be controlled"
+                },
             }
         },
         "error": {

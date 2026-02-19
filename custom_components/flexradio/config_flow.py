@@ -24,8 +24,7 @@ class FlexRadioFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def async_step_user(
-        self,
-        user_input: dict | None = None,
+        self, user_input: dict | None = None, radio_input: dict | None = None
     ) -> config_entries.ConfigFlowResult:
         """Handle a flow initialized by the user."""
         _errors = {}
@@ -34,6 +33,32 @@ class FlexRadioFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
                 await self._test_credentials(
                     username=user_input[CONF_USERNAME],
                     password=user_input[CONF_PASSWORD],
+                )
+            except FlexRadioApiClientAuthenticationError as exception:
+                LOGGER.warning(exception)
+                _errors["base"] = "auth"
+            except FlexRadioApiClientCommunicationError as exception:
+                LOGGER.error(exception)
+                _errors["base"] = "connection"
+            except FlexRadioApiClientError as exception:
+                LOGGER.exception(exception)
+                _errors["base"] = "unknown"
+            else:
+                await self.async_set_unique_id(
+                    ## Do NOT use this in production code
+                    ## The unique_id should never be something that can change
+                    ## https://developers.home-assistant.io/docs/config_entries_config_flow_handler#unique-ids
+                    unique_id=slugify(user_input[CONF_USERNAME])
+                )
+                self._abort_if_unique_id_configured()
+                return self.async_create_entry(
+                    title=user_input[CONF_USERNAME],
+                    data=user_input,
+                )
+        if radio_input is not None:
+            try:
+                await self._test_credentials(
+                    radio_address=user_input[CONF_RADIO_ADDRESS],
                 )
             except FlexRadioApiClientAuthenticationError as exception:
                 LOGGER.warning(exception)
