@@ -1,6 +1,4 @@
-"""
-Custom integration to interrogate and control a Flex 6000 or 8000 series radio
-"""
+"""Custom integration to interrogate and control a Flex 6000 or 8000 series radio."""
 
 from __future__ import annotations
 
